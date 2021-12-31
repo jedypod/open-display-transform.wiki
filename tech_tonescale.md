@@ -7,6 +7,7 @@ This shape is something close to a [hyperbola](https://en.wikipedia.org/wiki/Hyp
 
 Say we take a linear ramp left to right going from 0 to 1, and we plot it so that the pixel values are represented as height. So X-axis is pixel x position, Y-axis is pixel value.  
 ![Plot ramp linear](images/plot_ramp_linear.png)  
+<img src=images/plot_ramp_linear.png width=50%/>
 
 The red dotted lines are zero and one.  
 
@@ -15,9 +16,8 @@ Now say we multiply up the ramp so that the maximum value is 6. If we don't chan
 
 
 # Outline
-
 - remember about scene-referred, display referred
 - tonescale compresses values down
-- increase contrast in toe, reduce in shoulder
+  - increase contrast in toe, reduce in shoulder
 - MM function, response of primate cells
 - 

@@ -45,17 +45,13 @@ The opposite is happening when we gamma down:
 
 
 ## Chroma Distortion
-To visualize what is happening with chroma (distance from achromatic axis), let's narrow our focus to a single RGB tristimulus value, and examine what happens when we do the same gamma adjustments.
+To visualize what is happening with chroma (distance from achromatic axis), let's narrow our focus to a single RGB tristimulus value, and examine what happens when we do the same gamma adjustments. Here we'll use our 4-up plot again.
 
 For this we'll use another plot, which I think will help us visualize what is happening in all dimensions.
 > [**Nuke Script**](nuke/plot_rgb-intensities.nk)  
 > Nuke script used to generate this plot  
 
 ![RGB 4-up](images/plot_rgb-intensities_green-yellow-white-blue-cyan.gif)
-- Top-left: RGB color being plotted
-- Top-right: RGB values visualized as a graph between 0 and 1.
-- Bottom-left: CIE 1931 xy chromaticity plot zoomed in to an RGB gamut triangle.
-- Bottom-right: 3D RGB cube bottom, with achromatic axis.
 
 **Gamma Up**  
 ![RGB 4-up gamma up](images/plot_rgb-intensities_salmon_to_g8.gif)  

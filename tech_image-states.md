@@ -20,7 +20,7 @@ Each photosite has a color filter which captures a weighted range of the spectru
 This sensor is sometimes called a CFA or Color Filter Array. The photosites on the sensor are usually arranged in a specific pattern called a [Bayer filter mosaic](https://en.wikipedia.org/wiki/Bayer_filter).  
 ![bayer filter mosaic](https://upload.wikimedia.org/wikipedia/commons/3/37/Bayer_pattern_on_sensor.svg)
 
-There are more green photosites than red and blue. To turn this bayer mosaic into an image, we must [interpolate](https://en.wikipedia.org/wiki/Interpolation) red green and blue pixel values from the bayer array. There are many specialized debayer algorithms designed to squeeze the best possible resolution out of the bayer data, while avoiding artifacts.
+There are more green photosites than red and blue. To turn this bayer mosaic into a image data, we must [interpolate](https://en.wikipedia.org/wiki/Interpolation) red green and blue pixel values from the bayer array. There are many specialized debayer algorithms designed to squeeze the best possible resolution out of the bayer data, while avoiding artifacts.
 
 If we plot the response of each color filter over the spectrum of visible light, we can see the spectral response of the camera sensor. Here is the spectral response of the Canon 5D mk3, [captured by Scott Dyer from ACES](https://community.acescentral.com/t/results-from-an-idt-evaluation/2229). 
 
@@ -32,7 +32,9 @@ The spectral response of a camera is similar to the human eye. There are three p
 The **Human Observer** has a *different* spectral response than a camera.
 ![Cone fundamentals](https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Cone-fundamentals-with-srgb-spectrum.svg/1920px-Cone-fundamentals-with-srgb-spectrum.svg.png)
 
-Since the spectral response of the camera observer is different from that of a human observer, the color will not look "correct" to our eyes directly off of the CFA. We must apply some transformations to the color from the camera sensor so that it looks "correct" to our human eyeballs. The most commonly used process is to calculate a 3x3 matrix using a linear regression analysis fit. This 3x3 matrix takes camera color and distorts it to find the best fit for a set of commonly occurring reflected scene colors, like those in a macbeth chart. After the 3x3 matrix is applied, the result will be a reasonably good fit for colors near the macbeth chart sample points, but will have more and more error the further out you go.
+Since the spectral response of the camera observer is different from that of a human observer, the color will not look "correct" to our eyes directly off of the CFA. We must apply some transformations to the color from the camera sensor so that it looks "correct" to our human eyeballs. 
+
+The most commonly used process is to calculate a 3x3 matrix using a [linear regression](https://en.wikipedia.org/wiki/Linear_regression) analysis fit. This 3x3 matrix takes camera color and distorts it to find the best fit for a set of commonly occurring reflected scene colors, like those in a macbeth chart. After the 3x3 matrix is applied, the result will be a reasonably good fit for colors near the macbeth chart sample points, but will have more and more error the further out you go.
 
 This 3x3 matrix is what is called an IDT or "Input Device Transform" in the ACES system. For digital still cameras, this IDT matrix is usually included in the raw file. When you debayer, it is automatically applied to get correct looking color in the resulting image.
 
@@ -50,9 +52,13 @@ And here is the same image without the debayer step. This shows the bayer mosaic
 ![Macbeth Chart Moisaic](images/camera-debayer_mosaic.png)
 
 And a detail view
-![Macbeth Chart Moisaic Detail](images/camera-debayer_mosaic-detail.png)
+![Macbeth Chart Moisaic Detail](images/camera-debayer_mosaic-detail.png)  
 
-This is a simplified We have talked about how color information is handled in the conversion from bayer mosaic data into pixel data. Now we will put aside concerns of color, and talk a bit more specifically about a sensor's response to light intensity.
+And the final interpolated pixels.  
+![Macbeth Chart Moisaic Detail Debayered](images/camera-debayer_mosaic-detail_debayered.png)  
+
+
+We have talked about how color information is handled in the conversion from bayer mosaic data into pixel data. Now we will put aside concerns of color, and talk a bit more specifically about a sensor's response to light intensity.
 
 ## Intensity Response
 Digital camera sensors have a linear response to light. As you increase the number of photons, the value of the recorded pixel increases by the same amount. 2x the light means 2x the signal.
@@ -119,7 +125,7 @@ Here is the same scene-linear pool guy image, but this time plotted in 3D with e
 I've included the bottom half of a cube (also rotated on its axis as described above), so you can see where the edges of the 0-1 range in the vector space falls.  
 ![Test Image Pool Guy 3D RGB](images/testimage_pool-guy_3drgb.gif)
 
-This plot is not really recognizable as an image any more, but it is useful to see how the data looks in 3D. 
+This plot is not really recognizable as an image any more, but it is useful to see how the color data in the pixels is distributed in 3D.
 
 What if we do another plot. This time a dissolve between a gradient where r=g=b, to a fully saturated hue sweep.
 ![plotimage ramp to chroma](images/plotimage_ramp_to_chroma.gif)  
@@ -127,14 +133,12 @@ What if we do another plot. This time a dissolve between a gradient where r=g=b,
 If take this image and expose it up so that the max value is much higher than 1, and plot this in 3D ... 
 ![display-referred image data](images/dechroma01_scene-referred.gif)
 
-(You can just make out the 0-1 range represented by the cube down there at the bottom).
+(You can just make out the 0-1 range represented by the cube down there at the bottom). This is what scene-linear data actually looks like in 3 dimensions. 
 
-So this is what scene-linear data actually looks like in 3 dimensions. What about display-referred data?
-
-Well as mentioned before, with display-referred colorspaces, we need to put a cap on that cube, because the range of possible values is only 0-1 in each of the 3 directions.  
+But what about display-referred data? Well as mentioned before, with display-referred colorspaces, we need to put a cap on that cube, because the range of possible values is only 0-1 in each of the 3 directions.  
 ![Cube with Cap](images/plot_cube-with-cap.png)
 
-This is a bounded colorspace, as opposed to an unbounded colorspace. In this "display-referred gamut volume", values **cannot** be outside of the cube.
+This is a bounded colorspace, as opposed to an unbounded colorspace. In this "display-referred gamut volume", values **cannot** exist outside of the cube.
 
 > *Bullshit, you can't tell me what to do!*  
 >   -- Angry Reader
