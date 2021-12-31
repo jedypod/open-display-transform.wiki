@@ -40,8 +40,14 @@ Creative components might be much more nuanced and complex. There might be engin
 
 Ideally we would design the system to separate technical and artistic as much as we can, and allow as much control over the individual processes as possible.
 
----
+
 Hopefully this serves as a good high-level introduction to the topic. Read on for more detailed information...
-- **[Introduction](doc-introduction)**
-- **[Usage](doc-usage)**
-- 
+
+
+---
+Next...
+
+## **[OpenDRT Quick-Start](doc-quickstart)**
+
+## **[Home](Home)**
+## **[Technical Documentation: Image States](tech_image-states)**

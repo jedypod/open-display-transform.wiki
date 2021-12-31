@@ -16,3 +16,8 @@ Now say we multiply up the ramp so that the maximum value is 6. If we don't chan
 
 # Outline
 
+- remember about scene-referred, display referred
+- tonescale compresses values down
+- increase contrast in toe, reduce in shoulder
+- MM function, response of primate cells
+- 
