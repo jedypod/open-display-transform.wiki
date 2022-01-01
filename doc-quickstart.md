@@ -30,6 +30,7 @@ The parameters that you will need to set correctly are as follows:
   Sets the [creative whitepoint](tech_creative_whitepoint.md). This allows you to creatively set the whitepoint of your display rendering if you want it to be different than the technical whitepoint of your display device. For example if you set this to D55, neutral colors will be rendered as a warmer hue compared to the default D65.
 - **invert**
   Inverts the direction of the display transform. Useful if you have display-referred input imagery that you need to bring into the same working colorspace as your other footage. Be aware that a perfect inverse from display-referred to scene-referred is not possible because of the limitations of the display gamut volume. Consider this an approximation, and be very cautious if using this workflow.  
+  Also be wary of using OpenDRT to invert random display-referred images. If you plug it into a cat picture from the internet, chances are that cat picture was encoded using a per-channel display transform. OpenDRT uses a very different rendering of color, so the results you get will probably not be very good.
   **HIC SUNT DRACONES**.
 
 ---
