@@ -22,11 +22,11 @@ On this wiki you will find a collection of tool documentation and nerdy rambling
   All about per-channel display transforms. How they work and what effects they have on the look and behavior of images.
 - **[Tonescale](tech_tonescale)**  
   How to compress scene-referred intensity down into the more limited display-referred output range. Using a norm to preserve color.
-- **[High Dynamic Range](tech_hdr)**  (in progress)
+- **[High Dynamic Range](tech_hdr)**  (in progress)  
   What is HDR and how does the render transform change for these types of displays?
-- **[Chroma Compression](tech_chroma-compression)**  (in progress)
+- **[Chroma Compression](tech_chroma-compression)**  (in progress)  
   Compressing chroma in order to preserve tonality and get the most out of our limited display device.
-- **[Whitepoint](tech_whitepoint)**  (in progress)
+- **[Whitepoint](tech_whitepoint)**  (in progress)  
   Technical whitepoint vs. creative whitepoint. filmlight link, chromaticity of peak, could be anything
 
 ## Support Materials
