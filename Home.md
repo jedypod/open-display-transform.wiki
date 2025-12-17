@@ -36,4 +36,4 @@ On this wiki you will find a collection of tool documentation and nerdy rambling
 
 ## Educational Resources
 
-- [Cinematic Color - From your Monitor to the Big Screen](http://library.imageworks.com/pdfs/imageworks-library-cinematic_color.pdf)
+- [Cinematic Color - From your Monitor to the Big Screen](https://www.imageworks.com/sites/default/files/2023-10/Cinematic-Color-imageworks-library-cinematic_color_0.pdf)
